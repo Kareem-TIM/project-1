@@ -1,59 +1,69 @@
 # Student Management System
 
-A simple web-based student management system built with HTML, Bootstrap, and JavaScript.
+A browser-based student management interface built with **HTML, Bootstrap, and JavaScript**. The frontend communicates with a separate FastAPI service to retrieve and manage student records.
 
-## Overview
+## Preview
 
-This project allows users to manage a student list directly in the browser. Users can:
-
-- Add new students with name, age, and grade
-- View student details
-- Edit existing student entries
-- Delete students from the list
-
-The app uses a form to add or update students and displays the list in a responsive table.
+![Student Management System screenshot](./images/screenshot.png)
 
 ## Features
 
-- Add student records
-- View a student's details
-- Edit student information
-- Delete student entries
-- Responsive UI using Bootstrap
+- Retrieve and display student records from the API.
+- Add a student with name, age, and grade.
+- View student details.
+- Edit existing student records.
+- Delete student records.
+- Responsive table and form styling using Bootstrap.
 
-## Technologies
+## Tech Stack
 
 - HTML5
-- CSS
+- CSS3
 - Bootstrap
-- JavaScript
+- Vanilla JavaScript
+- Fetch API
+- FastAPI backend (separate repository)
+  
+## How It Works
 
-## Installation
+The browser sends HTTP requests to the configured Students API. Student data is stored by the backend/database service, not in browser local storage.
 
-No build tools or package manager are required. Simply open the project in a browser.
+```mermaid
+flowchart LR
+    U[User] --> UI[HTML / Bootstrap UI]
+    UI --> JS[JavaScript Fetch API]
+    JS --> API[FastAPI Students API]
+    API --> DB[(MySQL Database)]
+```
 
-1. Clone or download the repository.
-2. Open `index.html` in your web browser.
+## Run Locally
 
-## Usage
-![Student management system usage](images/screenshot.png)
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Abdalrahman7401/student-mangement-system.git
+   ```
+2. Open `index.html` in a browser, or serve the folder with a local static web server.
+3. Make sure the API endpoint configured in `js/main.js` is available and allows requests from your frontend origin.
 
-1. Enter the student's name, age, and grade.
-2. Click the **Add** button to add the student to the table.
-3. Use the **View** button to display student details below the table.
-4. Use the **Edit** button to load student data into the form for updates.
-5. Use the **Delete** button to remove a student from the table.
+## API Dependency
 
+The frontend currently calls:
 
-## Project Structure
+```text
+https://studens-api-pyfastapi-beige.vercel.app/students
+```
 
-- `index.html` - Main page containing the form and student table.
-- `css/bootstrap.min.css` - Bootstrap stylesheet for layout and styling.
-- `css/style.css` - Custom styles for the page.
-- `js/bootstrap.bundle.min.js` - Bootstrap JavaScript bundle.
-- `js/main.js` - Custom application logic for adding, viewing, editing, and deleting students.
+The API source code is maintained separately in [studens-api-pyfastapi](https://github.com/Abdalrahman7401/studens-api-pyfastapi).
 
 ## Notes
 
-- Data is stored only in the page state and is not persisted after a refresh.
-- The grade field is displayed with a percent sign when shown in the table.
+- This repository contains the frontend only; the API and database are separate.
+- The API URL is currently configured directly in `js/main.js`.
+- Before using real or sensitive student information, add proper authentication, authorization, and server-side validation.
+
+## Possible Improvements
+
+- Move the API base URL into a small configuration file.
+- Improve loading, empty, and error states.
+- Add client-side validation and safer DOM rendering.
+- Add automated tests for the main user flows.
